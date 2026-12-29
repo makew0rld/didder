@@ -41,6 +41,8 @@ Homepage: <https://github.com/makeworld-the-better-one/didder>
 
     A list of all color names is available at <https://www.w3.org/TR/SVG11/types.html#ColorKeywords>
 
+    Use **file:PATH** to load a GIMP palette or a text file with one six-digit hex color per line (the leading '#' is optional). For example, **\--palette file:colors.gpl**. File order is preserved for **\--recolor**.
+
     Images are converted to grayscale automatically if the palette is grayscale. This produces more correct results.
 
     Here's an example of all color formats being used: **\--palette \'23,230,100 D24242 135 forestGreen'**

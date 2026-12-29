@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 ## Added
+- Load GIMP and HEX palette files with `file:PATH` for both palettes (#26)
 - Support for automatic palette choosing with `mmcq:N` (#2)
 
 ## [1.3.0] - 2022-12-20

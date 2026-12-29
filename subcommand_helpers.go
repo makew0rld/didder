@@ -139,7 +139,21 @@ func rgbaToColor(s string) (color.NRGBA, error) {
 // parseColors takes args and turns them into a color slice. All returned
 // colors are guaranteed to only be color.NRGBA.
 func parseColors(flag string, c *cli.Context) ([]color.Color, error) {
-	args := parseArgs([]string{globalFlag(flag, c).(string)}, " ")
+	value := globalFlag(flag, c).(string)
+	if strings.HasPrefix(value, "file:") {
+		path := strings.TrimPrefix(value, "file:")
+		file, err := os.Open(path)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", flag, err)
+		}
+		defer file.Close()
+		colors, err := readPalette(file)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %s: %w", flag, path, err)
+		}
+		return colors, nil
+	}
+	args := parseArgs([]string{value}, " ")
 	colors := make([]color.Color, len(args))
 
 	for i, arg := range args {
