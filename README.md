@@ -35,6 +35,7 @@ More methods of dithering are being worked on, such as Riemersma, Yuliluoma, and
 
 ## Features
 - Set palette using RGB tuples, hex codes, number 0-255 (grayscale), or [SVG color names](https://www.w3.org/TR/SVG11/types.html#ColorKeywords)
+- Load a GIMP palette or a text file of hex colors with `--palette file:colors.gpl` or `--recolor file:colors.hex`
 - Optionally recolor image with a different palette after dithering
 - Set dithering strength
 - Image is automatically converted to grayscale if palette is grayscale
